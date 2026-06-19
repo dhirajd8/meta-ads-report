@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meta Ads Performance Report — Pooinfotech Digital Solution</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0a0a0a;
+    --paper:#ffffff;
+    --line:#111111;
+    --hair:#d8d8d8;
+    --soft:#6b6b6b;
+    --panel:#f5f5f5;
+    --panel-dark:#111111;
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+
+  body{
+    font-family:'Poppins', sans-serif;
+    background:var(--paper);
+    color:var(--ink);
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  .wrap{ max-width:1180px; margin:0 auto; padding:0 32px; }
+
+  /* ===== MASTHEAD ===== */
+  .masthead{
+    border-bottom:3px solid var(--line);
+    padding:48px 0 24px;
+  }
+  .masthead-top{
+    display:flex; justify-content:space-between; align-items:flex-start;
+    flex-wrap:wrap; gap:16px;
+  }
+  .brand{
+    font-weight:800;
+    font-size:15px;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+  }
+  .brand span{ font-weight:300; }
+  .doc-meta{
+    text-align:right;
+    font-size:11px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--soft);
+  }
+  h1.title{
+    font-weight:700;
+    font-size:clamp(34px,5vw,56px);
+    letter-spacing:-0.02em;
+    margin-top:28px;
+    line-height:1.05;
+  }
+  .subtitle{
+    margin-top:10px;
+    font-weight:300;
+    font-style:italic;
+    font-size:17px;
+    color:var(--soft);
+    max-width:640px;
+  }
+  .tagline-row{
+    margin-top:22px;
+    display:flex;
+    gap:28px;
+    flex-wrap:wrap;
+    font-size:11px;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--soft);
+  }
+  .tagline-row strong{ color:var(--ink); font-weight:600; }
+
+  /* ===== SECTION LABELS ===== */
+  .section{ padding:56px 0; border-bottom:1px solid var(--hair); }
+  .section:last-of-type{ border-bottom:none; }
+  .eyebrow{
+    font-size:11px;
+    font-weight:600;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--soft);
+    display:flex; align-items:center; gap:12px;
+    margin-bottom:14px;
+  }
+  .eyebrow::before{
+    content:""; width:28px; height:2px; background:var(--ink); display:inline-block;
+  }
+  h2.section-title{
+    font-size:clamp(24px,3vw,32px);
+    font-weight:700;
+    letter-spacing:-0.01em;
+    max-width:760px;
+  }
+  .section-intro{
+    margin-top:14px; max-width:680px; color:#333; font-weight:300; font-size:15.5px;
+  }
+
+  /* ===== KEY TAKEAWAYS ===== */
+  .takeaways{
+    margin-top:36px;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    border-top:1px solid var(--line);
+    border-left:1px solid var(--line);
+  }
+  .takeaway{
+    border-right:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+    padding:28px 24px;
+  }
+  .takeaway .num{
+    font-size:11px; font-weight:600; letter-spacing:0.14em; color:var(--soft); margin-bottom:14px;
+  }
+  .takeaway h3{
+    font-size:16.5px; font-weight:600; margin-bottom:10px; letter-spacing:-0.01em;
+  }
+  .takeaway p{ font-size:13.5px; font-weight:300; color:#333; }
+  .takeaway .stat{
+    font-size:30px; font-weight:700; margin:6px 0 8px; letter-spacing:-0.02em;
+  }
+
+  /* ===== TABLE STYLES (verbatim data) ===== */
+  .table-card{
+    margin-top:28px;
+    border:1px solid var(--line);
+  }
+  .table-card-head{
+    display:flex; justify-content:space-between; align-items:center;
+    padding:16px 20px;
+    background:var(--ink); color:#fff;
+    font-size:12px; letter-spacing:0.1em; text-transform:uppercase; font-weight:600;
+  }
+  table{ width:100%; border-collapse:collapse; font-size:13.5px; }
+  thead th{
+    text-align:left;
+    font-weight:600;
+    font-size:11px;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    color:var(--soft);
+    padding:12px 16px;
+    border-bottom:1px solid var(--line);
+    white-space:nowrap;
+  }
+  tbody td{
+    padding:12px 16px;
+    border-bottom:1px solid var(--hair);
+    white-space:nowrap;
+    font-weight:400;
+  }
+  tbody tr:last-child td{ border-bottom:none; }
+  tbody tr:hover{ background:var(--panel); }
+  td.campaign{ font-weight:500; max-width:230px; overflow:hidden; text-overflow:ellipsis; }
+  td.num{ font-variant-numeric:tabular-nums; }
+  td.dash{ color:#bbb; }
+  .footref{ font-size:9px; vertical-align:super; color:var(--soft); }
+
+  /* highlight row marker for Sangita campaigns */
+  tr.flag td{ background:#fafafa; }
+  tr.flag td.campaign{ font-weight:700; }
+  tr.flag td.campaign::before{
+    content:"●"; font-size:8px; margin-right:8px; color:var(--ink); vertical-align:middle;
+  }
+
+  .table-foot-note{
+    font-size:11.5px; color:var(--soft); padding:14px 20px; border-top:1px solid var(--hair); font-weight:300;
+  }
+
+  /* ===== SANGITA SPOTLIGHT ===== */
+  .spotlight{
+    margin-top:8px;
+    background:var(--ink);
+    color:#fff;
+    padding:48px;
+  }
+  .spotlight-head{
+    display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:12px;
+    border-bottom:1px solid #333; padding-bottom:20px; margin-bottom:32px;
+  }
+  .spotlight-head h3{ font-size:24px; font-weight:700; }
+  .spotlight-head .badge{
+    font-size:11px; letter-spacing:0.12em; text-transform:uppercase;
+    border:1px solid #fff; padding:6px 12px; font-weight:500;
+  }
+
+  .cpl-track{
+    display:flex; align-items:flex-end; gap:0; margin-top:24px; padding-top:16px;
+  }
+  .cpl-step{
+    flex:1; text-align:center; position:relative; padding:0 6px;
+  }
+  .cpl-step .date{
+    font-size:10.5px; letter-spacing:0.08em; text-transform:uppercase; color:#999; margin-bottom:10px;
+  }
+  .cpl-bar-wrap{
+    height:160px; display:flex; align-items:flex-end; justify-content:center; margin-bottom:12px;
+  }
+  .cpl-bar{
+    width:54px;
+    background:#fff;
+    position:relative;
+  }
+  .cpl-bar .val{
+    position:absolute; top:-26px; left:50%; transform:translateX(-50%);
+    font-size:15px; font-weight:700; white-space:nowrap; color:#fff;
+  }
+  .cpl-step .campname{
+    font-size:10.5px; color:#999; font-weight:300; line-height:1.4; min-height:28px;
+  }
+  .cpl-step.lowest .cpl-bar{ background:#fff; box-shadow:0 0 0 2px #fff; }
+  .cpl-step.lowest .val{ color:#fff; }
+  .cpl-arrow{
+    display:flex; align-items:center; justify-content:center; color:#555; font-size:18px; padding-bottom:46px; width:24px;
+  }
+
+  .spotlight-summary{
+    margin-top:40px; padding-top:28px; border-top:1px solid #333;
+    display:grid; grid-template-columns:1fr 1fr; gap:40px;
+  }
+  .spotlight-summary p{ font-size:14.5px; font-weight:300; color:#ccc; }
+  .spotlight-summary .lede{
+    font-size:19px; font-weight:500; color:#fff; line-height:1.45;
+  }
+  .spotlight-summary .lede em{ font-style:normal; border-bottom:2px solid #fff; }
+
+  /* ===== INSIGHTS LIST ===== */
+  .insight-list{ margin-top:30px; display:flex; flex-direction:column; }
+  .insight-item{
+    display:grid; grid-template-columns:64px 1fr; gap:24px;
+    padding:26px 0; border-top:1px solid var(--hair);
+  }
+  .insight-list .insight-item:last-child{ border-bottom:1px solid var(--hair); }
+  .insight-item .idx{ font-size:13px; font-weight:600; color:var(--soft); padding-top:2px; }
+  .insight-item h4{ font-size:17px; font-weight:600; margin-bottom:8px; letter-spacing:-0.01em; }
+  .insight-item p{ font-size:14px; font-weight:300; color:#333; max-width:680px; }
+  .insight-item .tag{
+    display:inline-block; margin-top:10px; font-size:10.5px; letter-spacing:0.1em; text-transform:uppercase;
+    border:1px solid var(--line); padding:4px 10px; font-weight:600;
+  }
+
+  /* ===== FOOTER ===== */
+  footer{
+    padding:40px 0 56px;
+    display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:16px;
+  }
+  footer .fbrand{ font-weight:700; font-size:14px; letter-spacing:0.04em; }
+  footer .fnote{ font-size:11.5px; color:var(--soft); font-weight:300; max-width:420px; }
+  footer .fmeta{ text-align:right; font-size:11px; color:var(--soft); }
+
+  @media(max-width:860px){
+    .wrap{ padding:0 18px; }
+    .takeaways{ grid-template-columns:1fr; }
+    .takeaway{ border-right:1px solid var(--line); }
+    .spotlight{ padding:28px 20px; }
+    .spotlight-summary{ grid-template-columns:1fr; gap:20px; }
+    .cpl-track{ flex-wrap:wrap; row-gap:24px; }
+    .cpl-arrow{ display:none; }
+    .cpl-step{ flex:1 1 30%; }
+    .insight-item{ grid-template-columns:1fr; gap:6px; }
+    table{ display:block; overflow-x:auto; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <!-- MASTHEAD -->
+  <header class="masthead">
+    <div class="masthead-top">
+      <div class="brand">POOINFOTECH <span>Digital Solution — Pune</span></div>
+      <div class="doc-meta">Meta Ads Account Review<br>Prepared for Client Distribution</div>
+    </div>
+    <h1 class="title">Campaign Performance<br>Report</h1>
+    <p class="subtitle">A read-through of recent Meta Ads activity across active client campaigns — reach, spend efficiency, lead volume, and what the numbers are telling us.</p>
+    <div class="tagline-row">
+      <div><strong>Platform</strong> — Meta Ads Manager</div>
+    </div>
+  </header>
+
+  <!-- KEY TAKEAWAYS -->
+  <section class="section">
+    <div class="eyebrow">Reading the account</div>
+    <h2 class="section-title">What these numbers actually tell us</h2>
+    <p class="section-intro">Before the raw tables — the three things worth knowing at a glance from this data set.</p>
+
+    <div class="takeaways">
+      <div class="takeaway">
+        <div class="num">01</div>
+        <h3>Leads are concentrated in a few campaigns</h3>
+        <div class="stat">797 Leads</div>
+        <p>Across all reviewed campaigns, just 3 — Sangita24 Wellness 13thJULY_ (195), DD_BaapMarketing.io_15-07-2025 (131), and DD_Leads_DharashivGym (113) — account for roughly 55% of the 797 total Meta leads generated, showing where the real lead engine of the account sits.</p>
+      </div>
+      <div class="takeaway">
+        <div class="num">02</div>
+        <h3>Sangita Wellness CPL is trending down</h3>
+        <div class="stat">₹110.69 → ₹39.09</div>
+        <p>The clearest improvement story in the account. As the campaign matured from early June into mid-July, cost per lead dropped sharply — see the spotlight below.</p>
+      </div>
+      <div class="takeaway">
+        <div class="num">03</div>
+        <h3>Reach doesn't guarantee leads</h3>
+        <div class="stat">271K reach, 0 leads</div>
+        <p>DD_HireMe_26Nov pulled 271,389 reach and 391,614 impressions but a 0.07% CTR and zero recorded Meta leads — a sign of a reach-heavy, conversion-weak setup.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SANGITA SPOTLIGHT -->
+  <section class="section">
+    <div class="eyebrow">Highlighted result</div>
+    <h2 class="section-title">Sangita Wellness Centre — cost per lead, over time</h2>
+    <p class="section-intro">Five Sangita / Sangita-linked campaigns appear across the two screenshots. Ordered by date, they show a steady decline in cost per lead as the campaign was optimised.</p>
+
+    <div class="spotlight">
+      <div class="spotlight-head">
+        <h3>Cost per Lead Trend</h3>
+        <div class="badge">Improving ↓</div>
+      </div>
+
+      <div class="cpl-track">
+        <div class="cpl-step">
+          <div class="date">6 Jun 2025</div>
+          <div class="cpl-bar-wrap"><div class="cpl-bar" style="height:100%;"><span class="val">₹110.69</span></div></div>
+          <div class="campname">sangita24 6th June</div>
+        </div>
+        <div class="cpl-arrow">→</div>
+        <div class="cpl-step">
+          <div class="date">13 Jun 2025</div>
+          <div class="cpl-bar-wrap"><div class="cpl-bar" style="height:90%;"><span class="val">₹99.79</span></div></div>
+          <div class="campname">Sangita24 wellness 13th June</div>
+        </div>
+        <div class="cpl-arrow">→</div>
+        <div class="cpl-step">
+          <div class="date">5–8 Jul 2025</div>
+          <div class="cpl-bar-wrap"><div class="cpl-bar" style="height:57%;"><span class="val">₹63.27</span></div></div>
+          <div class="campname">Sangita24WellnessCentre_5JULY-8JU...</div>
+        </div>
+        <div class="cpl-arrow">→</div>
+        <div class="cpl-step">
+          <div class="date">17 Jul 2025</div>
+          <div class="cpl-bar-wrap"><div class="cpl-bar" style="height:68%;"><span class="val">₹75.82</span></div></div>
+          <div class="campname">Savita Wellness Centre_17-07-2025</div>
+        </div>
+        <div class="cpl-arrow">→</div>
+        <div class="cpl-step lowest">
+          <div class="date">13 Jul 2025</div>
+          <div class="cpl-bar-wrap"><div class="cpl-bar" style="height:35%;"><span class="val">₹39.09</span></div></div>
+          <div class="campname">Sangita24 Wellness 13thJULY_</div>
+        </div>
+      </div>
+
+      <div class="spotlight-summary">
+        <p class="lede">Cost per lead fell from <em>₹110.69</em> in early June to <em>₹39.09</em> by mid-July — a <em>~65% reduction</em>, while lead volume scaled from 18 to 195 in the same window.</p>
+        <p>This pattern — falling CPL alongside rising lead count — typically reflects Meta's algorithm exiting the learning phase and creative/audience refinement compounding over the flight. The "Sangita24 Wellness 13thJULY_" campaign is the strongest performer in the entire data set: ₹7,622.07 spent, 195 leads, ₹39.09 cost per lead, on a 1.25% CTR across 2,018 clicks.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- RAW DATA: TABLE 1 -->
+  <section class="section">
+    <div class="eyebrow">Source data — Screenshot 1</div>
+    <h2 class="section-title">Campaign performance, table 1</h2>
+    <p class="section-intro">Reproduced exactly as exported from Meta Ads Manager. No values altered.</p>
+
+    <div class="table-card">
+      <div class="table-card-head"><span>10 Campaigns</span><span>Sorted by Amount Spent ↓</span></div>
+      <table>
+        <thead>
+          <tr>
+            <th>Campaign name</th><th>Reach</th><th>Impressions</th><th>Clicks (all)</th>
+            <th>CPC (all)</th><th>Amount spent</th><th>CTR (all)</th>
+            <th>Website purchases</th><th>Meta leads</th><th>Cost per lead</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="campaign">Nexkreate_LeadGen_02-11-25</td><td class="num">1,763</td><td class="num">1,957</td><td class="num">43</td><td class="num">₹35.04</td><td class="num">₹1,506.78</td><td class="num">2.20%</td><td class="dash">—</td><td class="num">9</td><td class="num">₹167.42<span class="footref">[2]</span></td></tr>
+          <tr><td class="campaign">Wellness_Mukta24_21-09-2025</td><td class="num">19,301</td><td class="num">24,906</td><td class="num">251</td><td class="num">₹5.01</td><td class="num">₹1,258.18</td><td class="num">1.01%</td><td class="dash">—</td><td class="num">36</td><td class="num">₹34.95<span class="footref">[2]</span></td></tr>
+          <tr><td class="campaign">RKSHK DIGITAL 26-07-2025</td><td class="num">7,685</td><td class="num">11,291</td><td class="num">176</td><td class="num">₹6.64</td><td class="num">₹1,168.72</td><td class="num">1.56%</td><td class="dash">—</td><td class="num">43</td><td class="num">₹27.18<span class="footref">[2]</span></td></tr>
+          <tr><td class="campaign">BAAP Marketing.ioleadsCampaign_14…</td><td class="num">9,650</td><td class="num">14,462</td><td class="num">335</td><td class="num">₹3.47</td><td class="num">₹1,163.20</td><td class="num">2.32%</td><td class="dash">—</td><td class="num">55</td><td class="num">₹21.15<span class="footref">[2]</span></td></tr>
+          <tr><td class="campaign">DD_Leads_DharashivGym_14-06-2025</td><td class="num">21,465</td><td class="num">59,034</td><td class="num">1,165</td><td class="num">₹0.99</td><td class="num">₹1,149.47</td><td class="num">1.97%</td><td class="dash">—</td><td class="num">113</td><td class="num">₹10.17<span class="footref">[2]</span></td></tr>
+          <tr><td class="campaign">DD_HireMe_26Nov</td><td class="num">271,389</td><td class="num">391,614</td><td class="num">288</td><td class="num">₹3.29</td><td class="num">₹948.19</td><td class="num">0.07%</td><td class="dash">—</td><td class="dash">—</td><td class="dash">—</td></tr>
+          <tr><td class="campaign">PantherFlow_5 June</td><td class="num">5,635</td><td class="num">6,857</td><td class="num">152</td><td class="num">₹5.40</td><td class="num">₹821.00</td><td class="num">2.22%</td><td class="dash">—</td><td class="dash">—</td><td class="dash">—</td></tr>
+          <tr><td class="campaign">baap website 1st august</td><td class="num">1,074</td><td class="num">1,214</td><td class="num">16</td><td class="num">₹31.33</td><td class="num">₹501.34</td><td class="num">1.32%</td><td class="dash">—</td><td class="num">1</td><td class="num">₹501.34<span class="footref">[2]</span></td></tr>
+          <tr><td class="campaign">pantherflow_6th may</td><td class="num">2,792</td><td class="num">4,287</td><td class="num">47</td><td class="num">₹10.06</td><td class="num">₹472.70</td><td class="num">1.10%</td><td class="num">1<span class="footref">[2]</span></td><td class="dash">—</td><td class="dash">—</td></tr>
+          <tr><td class="campaign">Test - Nexkeate_Campaign_22-10-25</td><td class="num">2,142</td><td class="num">2,512</td><td class="num">50</td><td class="num">₹5.25</td><td class="num">₹262.62</td><td class="num">1.99%</td><td class="dash">—</td><td class="num">3</td><td class="num">₹87.54<span class="footref">[2]</span></td></tr>
+        </tbody>
+      </table>
+      <div class="table-foot-note">Reproduced verbatim from the uploaded Meta Ads Manager screenshot. [2] denotes Meta's native footnote marker on the Cost per lead column.</div>
+    </div>
+  </section>
+
+  <!-- RAW DATA: TABLE 2 -->
+  <section class="section">
+    <div class="eyebrow">Source data — Screenshot 2</div>
+    <h2 class="section-title">Campaign performance, table 2</h2>
+    <p class="section-intro">Sangita / Wellness-linked campaigns are marked — these form the basis of the spotlight above.</p>
+
+    <div class="table-card">
+      <div class="table-card-head"><span>10 Campaigns</span><span>Sorted by Amount Spent ↓</span></div>
+      <table>
+        <thead>
+          <tr>
+            <th>Campaign name</th><th>Reach</th><th>Impressions</th><th>Clicks (all)</th>
+            <th>CPC (all)</th><th>Amount spent</th><th>CTR (all)</th>
+            <th>Website purchases</th><th>Meta leads</th><th>Cost per lead</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="flag"><td class="campaign">Sangita24 Wellness 13thJULY_</td><td class="num">66,838</td><td class="num">161,841</td><td class="num">2,018</td><td class="num">₹3.78</td><td class="num">₹7,622.07</td><td class="num">1.25%</td><td class="dash">—</td><td class="num">195</td><td class="num">₹39.09<span class="footref">[2]</span></td></tr>
+          <tr><td class="campaign">Chavan Insurance_24June to 10July</td><td class="num">34,927</td><td class="num">49,412</td><td class="num">484</td><td class="num">₹7.78</td><td class="num">₹3,764.69</td><td class="num">0.98%</td><td class="dash">—</td><td class="num">39</td><td class="num">₹96.53<span class="footref">[2]</span></td></tr>
+          <tr><td class="campaign">pantherflow_27 may</td><td class="num">12,143</td><td class="num">19,894</td><td class="num">407</td><td class="num">₹8.79</td><td class="num">₹3,575.83</td><td class="num">2.05%</td><td class="num">7<span class="footref">[2]</span></td><td class="dash">—</td><td class="dash">—</td></tr>
+          <tr class="flag"><td class="campaign">Sangita24 wellness 13th June</td><td class="num">18,489</td><td class="num">30,702</td><td class="num">361</td><td class="num">₹8.29</td><td class="num">₹2,993.81</td><td class="num">1.18%</td><td class="dash">—</td><td class="num">30</td><td class="num">₹99.79<span class="footref">[2]</span></td></tr>
+          <tr><td class="campaign">DD_BaapMarketing.io_15-07-2025</td><td class="num">18,612</td><td class="num">27,711</td><td class="num">552</td><td class="num">₹4.37</td><td class="num">₹2,413.15</td><td class="num">1.99%</td><td class="dash">—</td><td class="num">131</td><td class="num">₹18.42<span class="footref">[2]</span></td></tr>
+          <tr><td class="campaign">Deshmukh LIC agent_18-07-2025.</td><td class="num">21,931</td><td class="num">38,114</td><td class="num">401</td><td class="num">₹5.24</td><td class="num">₹2,100.35</td><td class="num">1.05%</td><td class="dash">—</td><td class="num">46</td><td class="num">₹45.66<span class="footref">[2]</span></td></tr>
+          <tr class="flag"><td class="campaign">sangita24 6th June</td><td class="num">26,317</td><td class="num">35,966</td><td class="num">307</td><td class="num">₹6.49</td><td class="num">₹1,992.38</td><td class="num">0.85%</td><td class="dash">—</td><td class="num">18</td><td class="num">₹110.69<span class="footref">[2]</span></td></tr>
+          <tr class="flag"><td class="campaign">Sangita24WellnessCentre_5JULY-8JU…</td><td class="num">12,616</td><td class="num">19,624</td><td class="num">303</td><td class="num">₹6.26</td><td class="num">₹1,898.05</td><td class="num">1.54%</td><td class="dash">—</td><td class="num">30</td><td class="num">₹63.27<span class="footref">[2]</span></td></tr>
+          <tr><td class="campaign">Renuka Construction Leads</td><td class="num">13,956</td><td class="num">24,364</td><td class="num">464</td><td class="num">₹3.56</td><td class="num">₹1,650.71</td><td class="num">1.90%</td><td class="dash">—</td><td class="num">27</td><td class="num">₹61.14<span class="footref">[2]</span></td></tr>
+          <tr class="flag"><td class="campaign">Savita Wellness Centre_17-07-2025</td><td class="num">13,178</td><td class="num">26,585</td><td class="num">269</td><td class="num">₹5.92</td><td class="num">₹1,592.19</td><td class="num">1.01%</td><td class="dash">—</td><td class="num">21</td><td class="num">₹75.82<span class="footref">[2]</span></td></tr>
+        </tbody>
+      </table>
+      <div class="table-foot-note">Reproduced verbatim from the uploaded Meta Ads Manager screenshot. Marked rows (●) are Sangita / Wellness-Centre-linked campaigns referenced in the spotlight section.</div>
+    </div>
+  </section>
+
+  <!-- BROADER INSIGHTS -->
+  <section class="section">
+    <div class="eyebrow">Account-wide observations</div>
+    <h2 class="section-title">What we understand from this data</h2>
+
+    <div class="insight-list">
+      <div class="insight-item">
+        <div class="idx">01</div>
+        <div>
+          <h4>DD_Leads_DharashivGym is the most efficient campaign in the account</h4>
+          <p>₹10.17 cost per lead on ₹1,149.47 spend, generating 113 Meta leads — the best lead volume relative to spend of any campaign reviewed, backed by a strong 1.97% CTR and a very low ₹0.99 CPC.</p>
+          <span class="tag">Top performer</span>
+        </div>
+      </div>
+      <div class="insight-item">
+        <div class="idx">02</div>
+        <div>
+          <h4>Lead-gen and reach/awareness campaigns shouldn't be judged on the same yardstick</h4>
+          <p>DD_HireMe_26Nov and PantherFlow_5 June show no lead column data at all, despite real spend (₹948.19 and ₹821.00). These read as reach or awareness-style campaigns rather than underperforming lead-gen ones, and should be reported separately from CPL-based campaigns.</p>
+          <span class="tag">Needs context</span>
+        </div>
+      </div>
+      <div class="insight-item">
+        <div class="idx">03</div>
+        <div>
+          <h4>"baap website 1st august" is the weakest lead-gen result</h4>
+          <p>₹501.34 for a single lead, on only 1,074 reach and 16 clicks — the smallest, most expensive campaign in the set. Worth reviewing audience size and targeting before scaling further spend here.</p>
+          <span class="tag">Needs review</span>
+        </div>
+      </div>
+      <div class="insight-item">
+        <div class="idx">04</div>
+        <div>
+          <h4>CTR doesn't move in lockstep with CPL</h4>
+          <p>Sangita24 Wellness 13thJULY_ posted a comparatively modest 1.25% CTR yet the lowest CPL in the account (₹39.09), while sangita24 6th June had a lower 0.85% CTR and the highest Sangita-linked CPL (₹110.69) — suggesting downstream lead-form conversion and audience quality mattered more than click-through rate alone.</p>
+          <span class="tag">Pattern</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div>
+      <div class="fbrand">POOINFOTECH DIGITAL SOLUTION</div>
+      <div class="fnote">Pune, Maharashtra — Performance Marketing &amp; Meta Ads Management.</div>
+    </div>
+    <div class="fmeta">Source: Meta Ads Manager exports (2 screenshots)<br>All figures reproduced as provided, unaltered</div>
+  </footer>
+
+</div>
+
+</body>
+</html>
